@@ -36,7 +36,7 @@
  function show(data){if(data.key===key())rendered=data;}
  function draw(){const v=video();if(!rendered||rendered.key!==key(v)||!v){if(overlay)overlay.hidden=true;return;}
   const a=LingoCore.active(rendered.cues,v.currentTime); const ar=a.map(c=>c.ar||'').filter(Boolean).join('\n'); const en=dual?a.map(c=>c.text).join('\n'):'';
-  if(!overlay){overlay=document.createElement('div');overlay.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;text-align:center;color:white;font:bold 16px/1.5 sans-serif;white-space:pre-line;text-shadow:0 1px 3px #000,0 0 5px #000;background:#000b;border-radius:6px;padding:4px;box-sizing:border-box';}
+  if(!overlay){overlay=document.createElement('div');overlay.dir='auto';overlay.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;text-align:center;color:white;font:bold 16px/1.5 sans-serif;white-space:pre-line;text-shadow:0 1px 3px #000,0 0 5px #000;background:#000b;border-radius:6px;padding:4px;box-sizing:border-box';}
   const target=document.fullscreenElement?.tagName!=='VIDEO'&&document.fullscreenElement||document.body;if(target&&overlay.parentNode!==target)target.append(overlay);
   const rect=v.getBoundingClientRect();overlay.style.left=rect.left+5+'px';overlay.style.width=Math.max(0,rect.width-10)+'px';overlay.style.top=Math.max(rect.top,rect.bottom-95)+'px';overlay.hidden=!ar&&!en||rect.bottom<0||rect.top>innerHeight;
   const text=[ar,en].filter(Boolean).join('\n');if(overlay.textContent!==text)overlay.textContent=text;

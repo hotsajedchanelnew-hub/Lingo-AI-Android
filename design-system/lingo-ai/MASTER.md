@@ -14,3 +14,8 @@ Source: UI UX Pro Max SKILL.md, https://github.com/nextlevelbuilder/ui-ux-pro-ma
 
 ## Validation still required on a device
 Small-screen and large font scaling, TalkBack, native fullscreen player, OAuth and real subtitles on each platform, network failures and return from browser, light system navigation contrast, landscape, debug signing compatibility.
+
+## Translation profile (0.4.0)
+- One editable summary card in Home and Settings, compact shortcut in Player.
+- Explicit Save / Cancel / Defaults. Free-text target language and optional multiline custom translation instructions. Block changes during an active run; cache by profile.
+- Visible version marker on Home to diagnose outdated installations.

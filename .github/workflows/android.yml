@@ -20,6 +20,11 @@ jobs:
           packages: platform-tools
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - run: node --test tests/mobile.test.mjs
+      - name: Test translation profiles
+        run: |
+          mkdir -p /tmp/lingo-profile-tests
+          javac -encoding UTF-8 -d /tmp/lingo-profile-tests app/src/main/java/com/lingo/android/TranslationProfile.java tests/TranslationProfileTest.java
+          java -cp /tmp/lingo-profile-tests com.lingo.android.TranslationProfileTest
       - run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
