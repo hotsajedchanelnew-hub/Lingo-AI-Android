@@ -24,7 +24,7 @@
   return LingoCore.parse(await file(t.src,u=>u.origin===location.origin&&u.pathname.startsWith('/api/subtitleAssetProxy.v1/')));
  }
  function normalize(cues){return cues.filter(c=>Number.isFinite(c.start)&&c.start>=0&&Number.isFinite(c.end)&&c.end>c.start&&typeof c.text==='string'&&c.text.trim()).sort((a,b)=>a.start-b.start).map((c,id)=>({id,start:c.start,end:c.end,text:c.text.trim()}));}
- let result=null, run=0, rendered=null, dual=true, overlay;
+ let result=null, run=0, rendered=null, dual=true, overlay, fontSize=16, position=85;
  async function begin() {
   const epoch=++run; result=null;const v=video(),id=key(v); if(!id){result={error:'افتح محاضرة أو فيديو أولًا، وانتظر انتهاء الإعلان'};return;}
   try {
@@ -34,13 +34,27 @@
   }catch(e){if(epoch===run)result={error:String(e.message||e)};}
  }
  function show(data){if(data.key===key())rendered=data;}
+ function appearance(size, pos){
+  if(typeof size==='number'&&Number.isFinite(size))fontSize=Math.max(12,Math.min(36,Math.round(size)));
+  if(typeof pos==='number'&&Number.isFinite(pos))position=Math.max(0,Math.min(100,Math.round(pos)));
+  draw();
+ }
  function draw(){const v=video();if(!rendered||rendered.key!==key(v)||!v){if(overlay)overlay.hidden=true;return;}
   const a=LingoCore.active(rendered.cues,v.currentTime); const ar=a.map(c=>c.ar||'').filter(Boolean).join('\n'); const en=dual?a.map(c=>c.text).join('\n'):'';
-  if(!overlay){overlay=document.createElement('div');overlay.dir='auto';overlay.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;text-align:center;color:white;font:bold 16px/1.5 sans-serif;white-space:pre-line;text-shadow:0 1px 3px #000,0 0 5px #000;background:#000b;border-radius:6px;padding:4px;box-sizing:border-box';}
+  if(!overlay){overlay=document.createElement('div');overlay.dir='auto';overlay.style.cssText='position:fixed;z-index:2147483647;pointer-events:none;text-align:center;color:white;font:bold 16px/1.5 sans-serif;white-space:pre-line;overflow-wrap:anywhere;text-shadow:0 1px 3px #000,0 0 5px #000;background:#000b;border-radius:6px;padding:4px;box-sizing:border-box;overflow:hidden';}
   const target=document.fullscreenElement?.tagName!=='VIDEO'&&document.fullscreenElement||document.body;if(target&&overlay.parentNode!==target)target.append(overlay);
-  const rect=v.getBoundingClientRect();overlay.style.left=rect.left+5+'px';overlay.style.width=Math.max(0,rect.width-10)+'px';overlay.style.top=Math.max(rect.top,rect.bottom-95)+'px';overlay.hidden=!ar&&!en||rect.bottom<0||rect.top>innerHeight;
+  const rect=v.getBoundingClientRect();
+  // Position relative to the visible video, not the entire webpage. Measure wrapped text before placing it.
+  const left=Math.max(0,rect.left),right=Math.min(innerWidth,rect.right??rect.left+rect.width),top=Math.max(0,rect.top),bottom=Math.min(innerHeight,rect.bottom);
+  const width=right-left,height=bottom-top;
+  if((!ar&&!en)||width<=10||height<=12){overlay.hidden=true;return;}
   const text=[ar,en].filter(Boolean).join('\n');if(overlay.textContent!==text)overlay.textContent=text;
+  overlay.style.fontSize=fontSize+'px';overlay.style.left=left+5+'px';overlay.style.width=(width-10)+'px';overlay.style.maxHeight=Math.max(0,height-12)+'px';overlay.hidden=false;
+  const measured=overlay.getBoundingClientRect().height;
+  const usable=Math.max(0,height-12-measured);
+  overlay.style.top=(top+6+usable*position/100)+'px';
  }
+
  setInterval(draw,150);
- window.LingoMobile={begin,result:()=>result,key,show,dual:b=>dual=!!b,clear:()=>{rendered=null;result=null;run++;},normalize};
+ window.LingoMobile={begin,result:()=>result,key,show,appearance,dual:b=>{dual=!!b;draw();},clear:()=>{rendered=null;result=null;run++;},normalize};
 })();

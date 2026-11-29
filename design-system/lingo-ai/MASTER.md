@@ -19,3 +19,8 @@ Small-screen and large font scaling, TalkBack, native fullscreen player, OAuth a
 - One editable summary card in Home and Settings, compact shortcut in Player.
 - Explicit Save / Cancel / Defaults. Free-text target language and optional multiline custom translation instructions. Block changes during an active run; cache by profile.
 - Visible version marker on Home to diagnose outdated installations.
+
+### Caption appearance and About (v0.5.0)
+- Keep appearance accessible from the player and settings; do not restart a translation to change its display.
+- Provide a dark preview, labeled size and vertical-position sliders, top/center/bottom presets, save/cancel/reset. Use the same accent and rounded surfaces as the rest of the app.
+- Present developer contact and memorial dedication in a quiet, scrollable About dialog. Preserve the dedication wording; make email actionable without sending anything automatically.
