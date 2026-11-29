@@ -24,3 +24,6 @@ Small-screen and large font scaling, TalkBack, native fullscreen player, OAuth a
 - Keep appearance accessible from the player and settings; do not restart a translation to change its display.
 - Provide a dark preview, labeled size and vertical-position sliders, top/center/bottom presets, save/cancel/reset. Use the same accent and rounded surfaces as the rest of the app.
 - Present developer contact and memorial dedication in a quiet, scrollable About dialog. Preserve the dedication wording; make email actionable without sending anything automatically.
+
+### 0.7.0 glass surfaces
+Use diagonal dark blue-green gradients, subtle 1dp borders, mint accents and opaque-enough fields. Keep a labeled settings gear in home and player headers. Use the same vector brand mark in launcher, home and about. Blur is optional OS-supported window blur, not required for contrast. Do not modify the platform web content or translation behavior.
